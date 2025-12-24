@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trence Braverious | Portfolio</title>
+<style>
+:root{
+  --bg:#f4f7fb;
+  --text:#1f2933;
+  --card:#ffffff;
+}
+body.dark{
+  --bg:#0f172a;
+  --text:#f1f5f9;
+  --card:#1e293b;
+}
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, Helvetica, sans-serif;
+}
+body{
+  background:var(--bg);
+  color:var(--text);
+  transition:0.3s;
+}
+/* HEADER */
+header{
+  background:#1f2933;
+  position:sticky;
+  top:0;
+  z-index:1000;
+}
+header .container{
+  width:90%;
+  margin:auto;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 0;
+}
+header h1{
+  color:#fff;
+  font-size:1.3rem;
+}
+nav{
+  display:flex;
+  align-items:center;
+  gap:15px;
+}
+nav ul{
+  display:flex;
+  list-style:none;
+  gap:15px;
+}
+nav ul li a{
+  color:#fff;
+  text-decoration:none;
+  font-weight:600;
+}
+.toggle{
+  background:#fff;
+  color:#000;
+  padding:6px 10px;
+  border-radius:6px;
+  cursor:pointer;
+  font-size:0.85rem;
+  margin-left:15px;
+}
+/* HERO SLIDER */
+.hero{
+  height:60vh;
+  position:relative;
+  overflow:hidden;
+}
+.hero img{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  opacity:0;
+  transition:opacity 1s ease-in-out;
+}
+.hero img.active{
+  opacity:1;
+}
+.hero::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,0.6);
+}
+.hero-content{
+  position:relative;
+  z-index:2;
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  color:#fff;
+}
+.hero-content h2{
+  font-size:2.5rem;
+}
+.hero-content p{
+  font-size:1.1rem;
+  margin-top:10px;
+}
+/* SECTIONS */
+section{
+  padding:70px 0;
+}
+.container{
+  width:90%;
+  margin:auto;
+}
+h2{
+  text-align:center;
+  margin-bottom:40px;
+}
+/* CARDS */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:25px;
+}
+.card{
+  background:var(--card);
+  padding:20px;
+  border-radius:14px;
+  box-shadow:0 8px 20px rgba(0,0,0,0.08);
+  text-align:center;
+}
+.card img{
+  width:100%;
+  height:180px;
+  object-fit:cover;
+  border-radius:10px;
+  margin-bottom:15px;
+}
+/* CONTACT */
+form{
+  max-width:500px;
+  margin:auto;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+input, textarea, button{
+  padding:12px;
+  border-radius:8px;
+  border:1px solid #ccc;
+}
+button{
+  background:#1f2933;
+  color:#fff;
+  border:none;
+  cursor:pointer;
+}
+/* FOOTER */
+footer{
+  background:#1f2933;
+  color:#fff;
+  text-align:center;
+  padding:20px 0;
+}
+#thankYou{
+  color:green;
+  margin-top:10px;
+  text-align:center;
+  display:none;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <h1>Trence Braverious</h1>
+    <nav>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact Me</a></li>
+      </ul>
+      <button class="toggle" onclick="toggleDark()">🌙</button>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO SLIDER -->
+<section class="hero">
+  <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b" class="active" alt="Slide 1">
+  <img src="https://images.unsplash.com/photo-1517649763962-0c623066013b" alt="Slide 2">
+  <div class="hero-content">
+    <h2>Hello, I’m Trence</h2>
+    <p>Web Developer • Content Creator • Teacher • Innovator</p>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <h2>About Me</h2>
+    <p style="text-align:center;max-width:700px;margin:auto;">
+      I am a passionate educator and web developer focused on building impactful digital solutions and inspiring learners.
+    </p>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <h2>Skills</h2>
+    <div class="grid">
+      <div class="card">HTML & CSS</div>
+      <div class="card">JavaScript</div>
+      <div class="card">Content Creation</div>
+      <div class="card">Teaching</div>
+      <div class="card">Innovation</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <h2>Projects</h2>
+    <div class="grid">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085" alt="Portfolio Website">
+        <h3>Portfolio Website</h3>
+        <p>Modern personal portfolio using HTML, CSS & JS.</p>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1584697964403-99d19a7a66f9" alt="Educational Content">
+        <h3>Educational Content</h3>
+        <p>Learning materials and tutorials.</p>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1529070538774-1843cb3265df" alt="Teaching Programs">
+        <h3>Teaching Programs</h3>
+        <p>Workshops and training programs.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <h2>Contact Me</h2>
+    <form id="contactForm" action="https://formspree.io/f/mlgrbdno" method="POST">
+      <input type="text" name="name" placeholder="Your Name" required>
+      <input type="email" name="email" placeholder="Your Email" required>
+      <textarea name="message" placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+      <p id="thankYou">Thanks for your message!</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Trence Braverious</p>
+</footer>
+
+<script>
+// DARK MODE TOGGLE
+function toggleDark(){
+  document.body.classList.toggle("dark");
+}
+
+// HERO SLIDER
+window.addEventListener("load", function(){
+  const slides = document.querySelectorAll(".hero img");
+  let index = 0;
+  setInterval(()=>{
+    slides[index].classList.remove("active");
+    index = (index + 1) % slides.length;
+    slides[index].classList.add("active");
+  }, 4000);
+});
+
+// FORMSPREE SUBMISSION
+document.getElementById("contactForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  const form = e.target;
+  fetch(form.action, {
+    method: form.method,
+    body: new FormData(form),
+    headers: { 'Accept': 'application/json' }
+  }).then(response=>{
+    if(response.ok){
+      document.getElementById("thankYou").style.display = "block";
+      form.reset();
+    } else {
+      alert("Oops! There was a problem sending your message.");
+    }
+  });
+});
+</script>
+
+</body>
+</html>
